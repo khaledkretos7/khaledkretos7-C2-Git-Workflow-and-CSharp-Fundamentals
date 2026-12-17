@@ -1,33 +1,50 @@
-﻿namespace SalesCommission;
+﻿// ========== EMPLOYEE DATA ==========
+string employeeName = "Mona Adel";
+decimal basicSalary = 8000m;
+decimal grossSales = 210000m;
+decimal returnedProducts = 6000m;
+decimal monthlyTarget = 120000m;
 
-internal class Program
+// ========== VALIDATION ==========
+bool isValid = true;
+string errorMessage = "";
+
+if (basicSalary < 0)
 {
-    static void Main(string[] args)
-    {
-        // ========== EMPLOYEE DATA ==========
-        string employeeName = "Mona Adel";
-        decimal basicSalary = 8000m;
-        decimal grossSales = 210000m;
-        decimal returnedProducts = 6000m;
-        decimal monthlyTarget = 120000m;
+    isValid = false;
+    errorMessage = "Error: Basic salary cannot be negative.";
+}
+else if (grossSales < 0)
+{
+    isValid = false;
+    errorMessage = "Error: Gross sales cannot be negative.";
+}
+else if (returnedProducts < 0)
+{
+    isValid = false;
+    errorMessage = "Error: Returned products value cannot be negative.";
+}
+else if (returnedProducts > grossSales)
+{
+    isValid = false;
+    errorMessage = "Error: Returned products value cannot exceed gross sales.";
+}
+else if (monthlyTarget <= 0)
+{
+    isValid = false;
+    errorMessage = "Error: Monthly target must be greater than zero.";
+}
 
-        // ========== VALIDATION ==========
-        bool isValid = true;
-        string errorMessage = "";
+if (isValid)
+{
+    // ========== CALCULATIONS ==========
+    decimal netSales = grossSales - returnedProducts;
 
-        if (isValid)
-        {
-            // ========== CALCULATIONS ==========
-            decimal netSales = grossSales - returnedProducts;
-
-            // ========== REPORT ==========
-            Console.WriteLine($"Employee Name : {employeeName}");
-            Console.WriteLine($"Net Sales     : {netSales}");
-        }
-        else
-        {
-            Console.WriteLine(errorMessage);
-        }
-
-    }
+    // ========== REPORT ==========
+    Console.WriteLine($"Employee Name : {employeeName}");
+    Console.WriteLine($"Net Sales     : {netSales}");
+}
+else
+{
+    Console.WriteLine(errorMessage);
 }
