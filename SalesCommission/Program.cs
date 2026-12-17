@@ -9,6 +9,7 @@ decimal monthlyTarget = 120000m;
 bool isValid = true;
 string errorMessage = "";
 
+<<<<<<< HEAD
 if (basicSalary < 0)
 {
     isValid = false;
@@ -44,6 +45,38 @@ if (isValid)
     Console.WriteLine($"Employee Name : {employeeName}");
     Console.WriteLine($"Net Sales     : {netSales}");
 }
+=======
+if (isValid)
+{
+    // ========== CALCULATIONS ==========
+    decimal netSales = grossSales - returnedProducts;
+    decimal targetAchievement = netSales / monthlyTarget * 100;
+
+    decimal commissionRate;
+    if (targetAchievement >= 150)
+    {
+        commissionRate = 0.08m;
+    }
+    else if (targetAchievement >= 100)
+    {
+        commissionRate = 0.05m;
+    }
+    else if (targetAchievement >= 50)
+    {
+        commissionRate = 0.02m;
+    }
+    else
+    {
+        commissionRate = 0m;
+    }
+
+    decimal originalCommission = netSales * commissionRate;
+
+    // ========== REPORT ==========
+    Console.WriteLine($"Employee Name : {employeeName}");
+    Console.WriteLine($"Net Sales     : {netSales}");
+}
+>>>>>>> feature/commission
 else
 {
     Console.WriteLine(errorMessage);
